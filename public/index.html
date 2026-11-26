@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Text Smart — Trợ lý ngôn ngữ tự nhiên</title>
+<style>
+:root{--blue:#2563eb;--deep:#142b59;--bg:#f4f7fd;--line:#dce5f2;--muted:#64748b;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#142b59,#2563eb);color:white;padding:25px 20px 30px}.shell{max-width:1100px;margin:auto}
+.top{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;font-size:24px}.brand{font-weight:800;letter-spacing:.3px}.smallcaps{font-size:11px;color:#dbeafe;letter-spacing:1.2px;margin-top:3px}
+h1{font-size:clamp(25px,4vw,38px);margin:22px 0 7px}.lead{color:#dbeafe;max-width:700px;line-height:1.6;margin:0}.pill{display:inline-block;border:1px solid #ffffff55;border-radius:99px;padding:6px 11px;margin-top:14px;font-size:12px}
+main{max-width:1100px;margin:25px auto;padding:0 18px}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:15px}.heading h2{margin:0;font-size:21px}.heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 8px 24px #1e3a8a08}.card h3{font-size:16px;margin:0 0 12px}.textarea{width:100%;min-height:270px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;line-height:1.65;outline:none}.textarea:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.alt{background:#eff6ff;color:#1d4ed8}.btn.ghost{background:#f1f5f9;color:#475569}
+.output{white-space:pre-wrap;line-height:1.7;min-height:270px;background:#fbfdff;border:1px dashed #c7d5e8;border-radius:12px;padding:15px;overflow-wrap:anywhere}.placeholder{color:#94a3b8}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.chip{background:#f1f5f9;color:#475569;border-radius:9px;padding:7px 10px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 13px}.tab{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#334155;cursor:pointer;font-weight:650}.tab.active{background:#eaf1ff;color:#1d4ed8;border-color:#bcd0ff}
+.questionrow{display:flex;gap:9px}.questionrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}.answer{white-space:pre-wrap;background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:13px;min-height:75px;margin-top:12px;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:17px}.feature{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px}.feature b{display:block;margin:5px 0}.feature span{font-size:12px;color:var(--muted);line-height:1.5}
+.note{font-size:12px;color:#64748b;line-height:1.6;margin:15px 2px}.status{font-size:12px;color:#64748b;margin-top:9px;min-height:18px}footer{text-align:center;color:#94a3b8;font-size:12px;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.textarea,.output{min-height:210px}.heading{display:block}}
+</style></head>
+<body>
+<header><div class="shell">
+ <div class="top"><div class="logo">✦</div><div><div class="brand">AI TEXT SMART</div><div class="smallcaps">NATURAL LANGUAGE PROCESSING</div></div></div>
+ <h1>Trợ lý xử lý văn bản thông minh</h1>
+ <p class="lead">Ứng dụng trí tuệ nhân tạo để đọc hiểu, phân tích và tương tác với văn bản tiếng Việt — nhanh chóng và dễ sử dụng.</p>
+ <span class="pill">SẢN PHẨM THỰC HÀNH • MÔN TRÍ TUỆ NHÂN TẠO</span>
+</div></header>
+<main>
+ <div class="heading"><div><h2>Không gian làm việc NLP</h2><p>Nhập văn bản, chọn tác vụ và xem AI trả kết quả.</p></div></div>
+ <div class="layout">
+  <section class="card"><h3>① Văn bản đầu vào</h3>
+   <textarea id="source" class="textarea" placeholder="Dán văn bản tiếng Việt tại đây..."></textarea>
+   <div class="meta"><span class="chip" id="wordCount">0 từ</span><span class="chip" id="charCount">0 ký tự</span></div>
+   <div class="toolbar"><button class="btn ghost" id="sample">Dùng văn bản mẫu</button><button class="btn ghost" id="clear">Xóa nội dung</button></div>
+  </section>
+  <section class="card"><h3>② Kết quả từ AI</h3>
+   <div id="result" class="output"><span class="placeholder">Kết quả sẽ hiển thị ở đây sau khi bạn chọn một chức năng.</span></div>
+   <div class="status" id="status" aria-live="polite">Sẵn sàng xử lý.</div>
+   <div class="toolbar"><button class="btn alt" id="copy">Sao chép kết quả</button></div>
+  </section>
+ </div>
+ <div class="tabs" role="group" aria-label="Chức năng AI">
+  <button class="tab active" data-task="summarize">✦ Tóm tắt</button>
+  <button class="tab" data-task="analyze">⌕ Phân tích</button>
+  <button class="tab" data-task="sentiment">♡ Cảm xúc</button>
+  <button class="tab" data-task="grammar">✓ Kiểm tra & cải thiện</button>
+ </div>
+ <div class="toolbar"><button class="btn" id="run">Thực hiện bằng AI</button></div>
+ <section class="card" style="margin-top:18px"><h3>③ Hỏi đáp với văn bản</h3>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Đặt câu hỏi về đoạn văn phía trên. AI sẽ trả lời dựa trên nội dung được cung cấp.</p>
+  <div class="questionrow"><input id="question" placeholder="Ví dụ: Nội dung chính của văn bản là gì?"><button class="btn" id="ask">Gửi câu hỏi</button></div>
+  <div id="answer" class="answer"><span class="placeholder">Câu trả lời sẽ xuất hiện tại đây.</span></div>
+ </section>
+ <div class="features">
+  <div class="feature">📝<b>Tóm tắt</b><span>Rút gọn nội dung và giữ lại các ý quan trọng.</span></div>
+  <div class="feature">🔎<b>Phân tích</b><span>Xác định chủ đề, luận điểm và từ khóa.</span></div>
+  <div class="feature">💭<b>Cảm xúc</b><span>Nhận diện sắc thái tích cực, tiêu cực hoặc trung tính.</span></div>
+  <div class="feature">✍️<b>Hiệu đính</b><span>Gợi ý sửa lỗi và diễn đạt rõ ràng hơn.</span></div>
+ </div>
+ <p class="note"><b>Lưu ý:</b> Website gửi văn bản đến dịch vụ Gemini để xử lý khi người dùng bấm nút. Không nhập thông tin cá nhân, bí mật hoặc tài liệu nhạy cảm. Nội dung do AI tạo có thể chưa chính xác; hãy kiểm tra lại trước khi sử dụng.</p>
+</main><footer>AI TEXT SMART • Sản phẩm minh họa xử lý ngôn ngữ tự nhiên</footer>
+<script>
+const $=id=>document.getElementById(id);let task='summarize';
+const sample='Trí tuệ nhân tạo (AI) đang ngày càng được ứng dụng rộng rãi trong đời sống. Một lĩnh vực quan trọng của AI là xử lý ngôn ngữ tự nhiên (NLP), giúp máy tính hiểu, phân tích và tạo ra ngôn ngữ của con người. NLP được sử dụng trong các công cụ dịch thuật, chatbot, nhận diện giọng nói và tóm tắt văn bản. Trong giáo dục, công nghệ này hỗ trợ học sinh tìm kiếm thông tin, giải thích kiến thức và cải thiện kỹ năng viết. Tuy nhiên, người dùng cần kiểm tra thông tin do AI cung cấp vì hệ thống đôi khi có thể tạo ra câu trả lời thiếu chính xác hoặc chưa phù hợp ngữ cảnh.';
+function counts(){const t=$('source').value;$('wordCount').textContent=(t.trim()?t.trim().split(/\s+/).length:0)+' từ';$('charCount').textContent=t.length+' ký tự'}
+$('source').addEventListener('input',counts);
+$('sample').onclick=()=>{$('source').value=sample;counts();$('status').textContent='Đã chèn văn bản mẫu.'};
+$('clear').onclick=()=>{$('source').value='';$('question').value='';$('result').innerHTML='<span class="placeholder">Kết quả sẽ hiển thị ở đây sau khi bạn chọn một chức năng.</span>';$('answer').innerHTML='<span class="placeholder">Câu trả lời sẽ xuất hiện tại đây.</span>';counts();$('status').textContent='Đã xóa nội dung.'};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');task=b.dataset.task});
+async function callAI(action,question=''){
+ const text=$('source').value.trim();if(!text){$('status').textContent='Vui lòng nhập văn bản trước.';return null}
+ if(text.length>18000){$('status').textContent='Văn bản quá dài. Vui lòng rút gọn dưới 18.000 ký tự.';return null}
+ $('status').textContent='AI đang xử lý, vui lòng chờ...';$('run').disabled=true;$('ask').disabled=true;
+ try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,text,question})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Không thể xử lý yêu cầu.');$('status').textContent='Hoàn tất.';return data.text}
+ catch(e){$('status').textContent='Lỗi: '+e.message;return null}
+ finally{$('run').disabled=false;$('ask').disabled=false}
+}
+$('run').onclick=async()=>{const out=await callAI(task);if(out)$('result').textContent=out};
+$('ask').onclick=async()=>{const q=$('question').value.trim();if(!q){$('answer').textContent='Hãy nhập câu hỏi.';return}const out=await callAI('question',q);if(out)$('answer').textContent=out};
+$('copy').onclick=async()=>{const t=$('result').innerText;if(!t||t.includes('Kết quả sẽ hiển thị'))return;try{await navigator.clipboard.writeText(t);$('status').textContent='Đã sao chép kết quả.'}catch{$('status').textContent='Trình duyệt không cho phép sao chép tự động.'}};
+counts();
+</script></body></html>
