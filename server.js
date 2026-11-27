@@ -36,7 +36,7 @@ app.post("/api/ai", async (req, res) => {
       ? `${tasks.question}\n\nVĂN BẢN:\n${text}\n\nCÂU HỎI:\n${String(question).slice(0, 1000)}`
       : `${tasks[action]}\n\nVĂN BẢN:\n${text}`;
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: "gemini-2.5-flash",
       contents: prompt,
       config: { temperature: 0.25, maxOutputTokens: 1400 }
     });
